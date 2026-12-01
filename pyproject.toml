@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenthub-mcptool"
+version = "0.1.0"
+description = "Zero-dependency Python MCP Streamable HTTP client, CLI, and Agent Skills for agentkanban and llm-knowledge (OpenViking) in sandboxes without native MCP connectors."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "agent-skills", "agentkanban", "openviking", "llm-knowledge"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/EmbeddedLLM/agenthub-mcptool"
+Repository = "https://github.com/EmbeddedLLM/agenthub-mcptool"
+Issues = "https://github.com/EmbeddedLLM/agenthub-mcptool/issues"
+
+[project.scripts]
+agenthub-mcptool = "agenthub_mcptool.cli:main"
+agentkanban-cli = "agenthub_mcptool.cli:main_kanban"
+llm-knowledge-cli = "agenthub_mcptool.cli:main_knowledge"
+
+[tool.setuptools.packages.find]
+where = ["src"]

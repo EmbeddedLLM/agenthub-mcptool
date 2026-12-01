@@ -20,7 +20,10 @@ Because API keys in a sandbox are **not fully isolated** from AI agents:
 5. **Confirm irreversible deletions**: `forget` permanently deletes `viking://` entries. Always ask the user for confirmation before running `knowledge forget --confirm-delete`.
 6. **Remind users about rotation/revocation**: If `LLM_KNOWLEDGE_API_KEY` is ever exposed, advise the user to rotate or revoke it immediately.
 
-## Prerequisites Check
+## Endpoint & Prerequisites Check
+
+- **Default MCP URL**: `https://llm-knowledge.embeddedllm.com/mcp` (override with `LLM_KNOWLEDGE_MCP_URL`)
+- **Required secret**: `LLM_KNOWLEDGE_API_KEY` (`Authorization: Bearer <key>`)
 
 Verify connectivity safely (redacts all secrets):
 

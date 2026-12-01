@@ -73,7 +73,11 @@ agentkanban-cli --help
 llm-knowledge-cli --help
 ```
 
-### 1. Configure Your MCP URLs and API Keys (Out-of-Band)
+### 1. Configure Your API Keys (Out-of-Band)
+
+Both MCP server URLs are built in as defaults (and can still be overridden via env vars):
+- **`agentkanban`**: `https://agentkanban.embeddedllm.com/mcp`
+- **`llm-knowledge`**: `https://llm-knowledge.embeddedllm.com/mcp`
 
 Run the interactive human setup in your own terminal (API key input is hidden and saved with `chmod 600` to `~/.config/agenthub-mcptool/secrets.env`):
 
@@ -84,11 +88,12 @@ agenthub-mcptool init
 Or inject environment variables via your sandbox's secret settings (see [.env.example](./.env.example)):
 
 ```bash
-export AGENTKANBAN_MCP_URL="https://your-agentkanban-host.example.com/mcp"
 export AGENTKANBAN_API_KEY="your-key"
-
-export LLM_KNOWLEDGE_MCP_URL="https://your-llm-knowledge-host.example.com/mcp"
 export LLM_KNOWLEDGE_API_KEY="your-key"
+
+# Optional URL overrides (defaults shown):
+# export AGENTKANBAN_MCP_URL="https://agentkanban.embeddedllm.com/mcp"
+# export LLM_KNOWLEDGE_MCP_URL="https://llm-knowledge.embeddedllm.com/mcp"
 ```
 
 > **Custom auth headers:** By default the client sends `Authorization: Bearer <API_KEY>`. If a server expects a different header (for example `X-API-Key`), set:

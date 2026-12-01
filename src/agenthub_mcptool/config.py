@@ -19,6 +19,11 @@ SERVER_PREFIXES: dict[str, str] = {
     "llm-knowledge": "LLM_KNOWLEDGE",
 }
 
+DEFAULT_SERVER_URLS: dict[str, str] = {
+    "agentkanban": "https://agentkanban.embeddedllm.com/mcp",
+    "llm-knowledge": "https://llm-knowledge.embeddedllm.com/mcp",
+}
+
 _PLACEHOLDER_PATTERNS = (
     "YOUR_AGENTKANBAN_API_KEY_HERE",
     "YOUR_LLM_KNOWLEDGE_API_KEY_HERE",
@@ -182,12 +187,7 @@ def load_server_config(
     prefix = SERVER_PREFIXES[canonical]
     values = resolve_env_values(env=env, env_file=env_file, cwd=cwd)
 
-    url = values.get(f"{prefix}_MCP_URL", "").strip()
-    if not url:
-        raise ConfigError(
-            f"Missing {prefix}_MCP_URL for '{canonical}'. "
-            f"Set it in your environment or run 'agenthub-mcptool init' to configure {DEFAULT_ENV_FILE}."
-        )
+    url = values.get(f"{prefix}_MCP_URL", "").strip() or DEFAULT_SERVER_URLS[canonical]
     if not (url.startswith("http://") or url.startswith("https://")):
         raise ConfigError(
             f"Invalid {prefix}_MCP_URL '{url}': must start with http:// or https://."

@@ -21,6 +21,12 @@ shell and filesystem:
 5. **Confirm irreversible deletions**: Always ask the user before running `agenthub-mcptool knowledge forget --confirm-delete`.
 6. **Key rotation/revocation**: Remind the user they can rotate or revoke their own API keys immediately if exposure is ever suspected or after sensitive sessions.
 
+## Default MCP Server Endpoints
+
+Both MCP URLs are built in as defaults (overridable via `AGENTKANBAN_MCP_URL` / `LLM_KNOWLEDGE_MCP_URL`):
+- **`agentkanban`**: `https://agentkanban.embeddedllm.com/mcp` (`Authorization: Bearer <AGENTKANBAN_API_KEY>`)
+- **`llm-knowledge`**: `https://llm-knowledge.embeddedllm.com/mcp` (`Authorization: Bearer <LLM_KNOWLEDGE_API_KEY>`)
+
 ## Setup & Connectivity Check
 
 If `agenthub-mcptool` is not installed yet:

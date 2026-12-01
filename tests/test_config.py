@@ -10,6 +10,7 @@ from contextlib import redirect_stderr
 from pathlib import Path
 
 from agenthub_mcptool.config import (
+    DEFAULT_SERVER_URLS,
     ConfigError,
     load_server_config,
     parse_env_file,
@@ -18,6 +19,20 @@ from agenthub_mcptool.config import (
 
 
 class TestConfigAndSecurity(unittest.TestCase):
+    def test_default_server_urls_used_when_url_omitted(self) -> None:
+        cfg_k = load_server_config(
+            "agentkanban",
+            env={"AGENTKANBAN_API_KEY": "sk-kanban-default-url-test"},
+            env_file=Path("/nonexistent"),
+        )
+        cfg_l = load_server_config(
+            "llm-knowledge",
+            env={"LLM_KNOWLEDGE_API_KEY": "sk-knowledge-default-url-test"},
+            env_file=Path("/nonexistent"),
+        )
+        self.assertEqual(cfg_k.url, DEFAULT_SERVER_URLS["agentkanban"])
+        self.assertEqual(cfg_l.url, DEFAULT_SERVER_URLS["llm-knowledge"])
+
     def test_load_from_env_and_masking(self) -> None:
         secret = "sk-test-super-secret-value-987654"
         env = {

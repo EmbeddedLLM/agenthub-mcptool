@@ -15,6 +15,7 @@ from .agentkanban import AgentKanbanClient
 from .client import MCPError, MCPHttpClient, extract_tool_text
 from .config import (
     DEFAULT_ENV_FILE,
+    DEFAULT_SERVER_URLS,
     SERVER_PREFIXES,
     ConfigError,
     load_server_config,
@@ -69,11 +70,12 @@ def _cmd_init(args: argparse.Namespace) -> int:
     ]
 
     for server_name, prefix in SERVER_PREFIXES.items():
+        default_url = DEFAULT_SERVER_URLS[server_name]
         print(f"--- {server_name} ---")
-        url = input(f"{prefix}_MCP_URL (leave blank to skip): ").strip()
-        if not url:
+        url = input(f"{prefix}_MCP_URL [{default_url}]: ").strip() or default_url
+        api_key = getpass.getpass(f"{prefix}_API_KEY (hidden input; leave blank to skip): ").strip()
+        if not api_key:
             continue
-        api_key = getpass.getpass(f"{prefix}_API_KEY (hidden input): ").strip()
         auth_header = input(f"{prefix}_AUTH_HEADER [Authorization]: ").strip() or "Authorization"
         default_scheme = "Bearer" if auth_header.lower() == "authorization" else ""
         auth_scheme = input(f"{prefix}_AUTH_SCHEME [{default_scheme or 'none'}]: ").strip()

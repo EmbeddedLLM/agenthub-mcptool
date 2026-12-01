@@ -1,10 +1,6 @@
 ---
 name: llm-knowledge
-description: >-
-  Interact with the llm-knowledge (OpenViking) MCP server via the Python
-  agenthub-mcptool CLI in sandboxes without native MCP connectors. Use this
-  skill when the user asks to browse, search, read, write, edit, remember,
-  download, or manage files, memories, skills, ACLs, or rules in viking://.
+description: "Interact with the llm-knowledge (OpenViking) MCP server via the Python agenthub-mcptool CLI in sandboxes without native MCP connectors. Use this skill when the user asks to browse, search, read, write, edit, remember, download, or manage files, memories, skills, ACLs, or rules in viking://."
 ---
 
 # LLM-Knowledge / OpenViking (Python MCP Bridge)

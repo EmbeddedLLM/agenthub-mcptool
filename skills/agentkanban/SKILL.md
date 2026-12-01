@@ -1,10 +1,6 @@
 ---
 name: agentkanban
-description: >-
-  Interact with the AgentKanban MCP server via the Python agenthub-mcptool CLI
-  in sandboxes without native MCP connectors. Use this skill when the user asks
-  to inspect Kanban columns, list/search issues, create or move issues, assign
-  issues, or post handoff comments on AgentKanban.
+description: "Interact with the AgentKanban MCP server via the Python agenthub-mcptool CLI in sandboxes without native MCP connectors. Use this skill when the user asks to inspect Kanban columns, list/search issues, create or move issues, assign issues, or post handoff comments on AgentKanban."
 ---
 
 # AgentKanban (Python MCP Bridge)

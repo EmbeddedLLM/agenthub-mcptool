@@ -299,6 +299,25 @@ class TestMCPBridgeEndToEnd(unittest.TestCase):
             self.assertIn("get_identity", proc.stdout)
             self.assertNotIn(token, proc.stdout)
 
+    def test_all_skill_frontmatter_valid_single_line(self) -> None:
+        skill_files = [
+            REPO_ROOT / "SKILL.md",
+            REPO_ROOT / "skills" / "agentkanban" / "SKILL.md",
+            REPO_ROOT / "skills" / "llm-knowledge" / "SKILL.md",
+        ]
+        for skill_md in skill_files:
+            self.assertTrue(skill_md.is_file(), f"Missing {skill_md}")
+            lines = skill_md.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(lines[0], "---", f"{skill_md} must start with YAML frontmatter")
+            end = lines.index("---", 1)
+            fm = {}
+            for line in lines[1:end]:
+                key, _, val = line.partition(":")
+                fm[key.strip()] = val.strip().strip('"').strip("'")
+            self.assertTrue(fm.get("name"), f"{skill_md} missing non-empty name")
+            self.assertTrue(fm.get("description"), f"{skill_md} missing non-empty description")
+            self.assertFalse(fm["description"].startswith((">", "|")), f"{skill_md} should use single-line description")
+
 
 if __name__ == "__main__":
     unittest.main()
